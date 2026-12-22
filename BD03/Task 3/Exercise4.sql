@@ -40,3 +40,14 @@ CREATE TABLE PRODUCT_OFFERING (
     PRIMARY KEY (vendor_id, product_type),
     FOREIGN KEY (vendor_id) REFERENCES VENDOR(vendor_id)
 );
+
+CREATE TABLE VENDOR_SEASON_PRODUCT (
+    vendor_id INT,
+    season_org INT,
+    product_type VARCHAR(100),
+    PRIMARY KEY (vendor_id, season_org, product_type),
+    FOREIGN KEY (vendor_id, season_org)
+        REFERENCES VENDOR_ORGANIZATION(vendor_id, season_org),
+    FOREIGN KEY (vendor_id, product_type)
+        REFERENCES PRODUCT_OFFERING(vendor_id, product_type)
+);
